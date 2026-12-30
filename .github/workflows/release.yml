@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: centurion
+    runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.release.outputs.tag_name }}
       version: ${{ steps.release.outputs.version }}
@@ -22,7 +22,7 @@ jobs:
   binary:
     needs: release-please
     if: needs.release-please.outputs.tag
-    runs-on: centurion
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,13 +30,14 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-          cache: false
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: web/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
       - run: make web
       - run: go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o "notorgo-$VERSION" ./cmd/notorgo
         env:
