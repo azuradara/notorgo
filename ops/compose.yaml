@@ -1,0 +1,34 @@
+name: notorgo
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: notorgo
+      POSTGRES_PASSWORD: notorgo
+    ports:
+      - 127.0.0.1:5442:5432
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U notorgo
+      interval: 1s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - 127.0.0.1:1035:1025
+      - 127.0.0.1:8035:8025
+
+  s3:
+    image: chrislusf/seaweedfs:4.59
+    command: mini -dir=/data -bucket=notorgo
+    ports:
+      - 127.0.0.1:8333:8333
+    volumes:
+      - s3:/data
+
+volumes:
+  postgres:
+  s3:

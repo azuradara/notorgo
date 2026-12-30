@@ -1,0 +1,112 @@
+@font-face {
+  font-family: "Allo";
+  src: url("@/assets/fonts/allo.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --canvas: 0.98 0 0;
+  --track: #e8e8e8;
+  --good: #1c7f45;
+  --warn: #9a6200;
+  --bad: #d23b32;
+  --delivered: #3aa862;
+  --complained: #f5b933;
+  --failed: #7d1a16;
+  --reach-0: #cdeed6;
+  --reach-1: #a9dfb9;
+  --reach-2: #4dbf74;
+  --reach-3: #1c7f45;
+  --trend: #2d88e2;
+  --event-0: #b5b5b5;
+  --event-1: #10a89b;
+  --event-2: #eb7c33;
+  --event-3: #7e5acc;
+  --event-4: #3a9742;
+  --event-5: #2582dc;
+  --event-6: #a7463c;
+  --event-7: #e7ac2a;
+  --event-8: #e573a3;
+  --event-9: #70d9cc;
+  --event-10: #fbac7f;
+  --event-11: #b09de9;
+  --event-12: #7dd281;
+  --event-13: #88bcf6;
+  --event-14: #da8378;
+  --event-15: #ffcc69;
+  --event-16: #f8a9c7;
+  --diffs-font-family: "Paper Mono Variable", "Almarai", ui-monospace, monospace;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: 0.195 0 0;
+  --popover: 0.215 0 0;
+  --canvas: 0.16 0 0;
+  --track: #333;
+  --good: #4fc07a;
+  --warn: #e0a63a;
+  --bad: #ef6a5f;
+  --delivered: #2f8f52;
+  --complained: #f0c24a;
+  --failed: #a3312b;
+  --reach-0: #21422e;
+  --reach-1: #1f5a36;
+  --reach-2: #329d5a;
+  --reach-3: #8fe0ab;
+  --trend: #5aa3ec;
+  --event-0: #5c5c5c;
+  --event-1: #1dafa2;
+  --event-2: #e37c3a;
+  --event-3: #8a66d9;
+  --event-4: #3a9742;
+  --event-5: #3a8ce0;
+  --event-6: #a7463c;
+  --event-7: #d6a12b;
+  --event-8: #e2699d;
+  --event-9: #0d736a;
+  --event-10: #944e21;
+  --event-11: #5a3d96;
+  --event-12: #1a6323;
+  --event-13: #1a5998;
+  --event-14: #712c25;
+  --event-15: #916a0b;
+  --event-16: #9a3e67;
+}
+
+body {
+  background: oklch(var(--canvas));
+  color: oklch(var(--foreground));
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+.row-enter-active {
+  transition:
+    opacity 400ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 1600ms ease;
+}
+
+.row-enter-from {
+  opacity: 0;
+  background-color: oklch(var(--accent));
+}
+
+.row-leave-active {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

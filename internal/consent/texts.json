@@ -1,0 +1,35 @@
+{
+  "en": {
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Message preferences",
+    "topic": "Unsubscribe from %s",
+    "all": "Unsubscribe from all",
+    "save": "Save",
+    "saved": "Your choices are saved.",
+    "missing": "This link is not valid.",
+    "push": "Push notifications"
+  },
+  "fr": {
+    "lang": "fr",
+    "dir": "ltr",
+    "title": "Préférences de messages",
+    "topic": "Se désabonner de %s",
+    "all": "Se désabonner de tout",
+    "save": "Enregistrer",
+    "saved": "Vos choix sont enregistrés.",
+    "missing": "Ce lien n’est pas valide.",
+    "push": "Notifications push"
+  },
+  "ar": {
+    "lang": "ar",
+    "dir": "rtl",
+    "title": "تفضيلات الرسائل",
+    "topic": "إلغاء الاشتراك في %s",
+    "all": "إلغاء الاشتراك في الكل",
+    "save": "حفظ",
+    "saved": "تم حفظ اختياراتك.",
+    "missing": "هذا الرابط غير صالح.",
+    "push": "إشعارات الهاتف"
+  }
+}

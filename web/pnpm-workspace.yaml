@@ -1,0 +1,11 @@
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+overrides:
+  vite@*: "catalog:"
+allowBuilds:
+  vue-demi: false
+packageExtensions:
+  mjml-browser:
+    dependencies:
+      cheerio: ^1.2.0
