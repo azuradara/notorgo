@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: centurion
+    runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:18-alpine
@@ -29,13 +29,14 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-          cache: false
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: web/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
       - run: make web
       - run: cd web && pnpm check
       - run: go vet ./...
